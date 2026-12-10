@@ -12,7 +12,7 @@ jobs:
       matrix:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
         java: [ '8', '11', '17' ]
-        playwright: [ '1.18.0', '1.27.1' ]
+        playwright: [ '1.65.2', '1.65.1', '1.65.0' ]
     runs-on: ${{ matrix.os }}
     name: ${{matrix.os}} - Java ${{ matrix.java }} - Playwright ${{matrix.playwright}}
     steps:

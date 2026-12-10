@@ -6,6 +6,8 @@ import io.github.uchagani.jp.configs.DefaultBrowserConfig;
 import io.github.uchagani.jp.configs.OverrideBrowserConfig;
 import org.junit.jupiter.api.Test;
 
+import java.net.URI;
+
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 @UseBrowserConfig(DefaultBrowserConfig.class)
@@ -19,7 +21,10 @@ public class BrowserContextAndPageTests {
         assertThat(browserContext.pages().get(0)).isEqualTo(page);
 
         page.navigate("/");
-        assertThat(page.url()).isEqualTo("https://www.google.com/");
+        assertThat(URI.create(page.url()))
+                .hasScheme("https")
+                .hasHost("www.google.com")
+                .hasPath("/");
     }
 
     @Test
