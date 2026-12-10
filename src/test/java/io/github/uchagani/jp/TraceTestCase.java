@@ -41,7 +41,7 @@ public class TraceTestCase {
     }
 
     @ParameterizedTest(name = "TestName - {0}")
-    @ValueSource(strings = {"value1"})
+    @ValueSource(strings = {"value/1", "value:1"})
     @UseBrowserConfig(TraceBrowserConfig.class)
     public void parameterizedTests_isCreated(String value) {
         return;

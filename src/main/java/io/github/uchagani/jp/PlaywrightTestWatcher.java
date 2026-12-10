@@ -2,15 +2,13 @@ package io.github.uchagani.jp;
 
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Tracing;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestWatcher;
-import org.junit.platform.commons.util.AnnotationUtils;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.UUID;
 
 import static io.github.uchagani.jp.APIRequestContextParameterResolver.closeAPIRequestContext;
 import static io.github.uchagani.jp.ExtensionUtils.getBrowserConfig;
@@ -57,7 +55,12 @@ public class PlaywrightTestWatcher implements TestWatcher {
     }
 
     private String getSafeTestName(ExtensionContext extensionContext) {
-        return extensionContext.getRequiredTestClass() + "." + extensionContext.getDisplayName() + ".zip";
+        String testName = extensionContext.getRequiredTestClass() + "." + extensionContext.getDisplayName();
+        String safeName = testName.replaceAll("[^A-Za-z0-9._() $-]", "_");
+        // Keep the filename short enough to leave room for the output directory on Windows.
+        String prefix = safeName.substring(0, Math.min(safeName.length(), 120));
+        UUID testId = UUID.nameUUIDFromBytes(extensionContext.getUniqueId().getBytes(StandardCharsets.UTF_8));
+        return prefix + "-" + testId + ".zip";
     }
 
     private void cleanup(ExtensionContext extensionContext) {
