@@ -6,6 +6,8 @@ tests.
 
 ## Note
 
+Most of the functionality of this library has been merged into `playwright-java`.  The only reason to keep using this library is if you want to do per-test parallelism.  
+
 `junit-playwright` has recently been updated to v2.0. This brings some breaking changes. Please see the documentation in
 the wiki for v1 docs.  It is recommended to upgrade to v2.0.  Migration help can be found at the end of this readme.
 
